@@ -127,7 +127,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 const moduleList = [
-    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot((0,_common_utils__rspack_import_3.forceString)(process.env.MONGO_URI_SCORE ?? process.env.MONGO_URI), {
+    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot(_common_utils__rspack_import_3.forceString(process.env.MONGO_URI_SCORE ?? process.env.MONGO_URI), {
         connectionName: _mongoose_connection__rspack_import_2.connectionName
     }),
     _modules_scores_scores_module__rspack_import_1.ScoresModule
@@ -608,7 +608,7 @@ class ScoresService {
         }
     }
     async add(requestDto) {
-        if (!(0,_common_utils__rspack_import_5.testHash)(requestDto)) {
+        if (!_common_utils__rspack_import_5.testHash(requestDto)) {
             const msg = 'O hash não é válido';
             this.logger.error(msg);
             throw new _nestjs_common__rspack_import_0.BadRequestException('O hash não é válido');
@@ -694,7 +694,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 const moduleList = [
-    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot((0,_common_utils__rspack_import_4.forceString)(process.env.MONGO_URI_BLOG ?? process.env.MONGO_URI), {
+    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot(_common_utils__rspack_import_4.forceString(process.env.MONGO_URI_BLOG ?? process.env.MONGO_URI), {
         connectionName: _mongoose_connection__rspack_import_3.connectionName
     }),
     _modules_authors_authors_module__rspack_import_1.AuthorsModule,
@@ -1919,7 +1919,7 @@ __webpack_require__.d(__webpack_exports__, {
 });
 /* import */ var _utils__rspack_import_0 = __webpack_require__(56);
 
-const getjwtSecret = ()=>(0,_utils__rspack_import_0.forceString)(process.env.JWT_SECRET_RESTAURANTS ?? process.env.JWT_SECRET);
+const getjwtSecret = ()=>_utils__rspack_import_0.forceString(process.env.JWT_SECRET_RESTAURANTS ?? process.env.JWT_SECRET);
 const getjwtExpiresIn = ()=>process.env.JWT_EXPIRES_IN_RESTAURANTS ?? process.env.JWT_EXPIRES_IN ?? "1d";
 const getjwtSecretRefresh = ()=>process.env.JWT_SECRET_REFRESH_RESTAURANTS ?? process.env.JWT_REFRESH_SECRET ?? getjwtSecret();
 const getjwtExpiresInRefresh = ()=>{
@@ -1972,7 +1972,7 @@ class JwtStrategy extends (0,_nestjs_passport__rspack_import_1.PassportStrategy)
         super({
             jwtFromRequest: passport_jwt__rspack_import_2.ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
-            secretOrKey: (0,_jwt_env__rspack_import_3.getjwtSecret)()
+            secretOrKey: _jwt_env__rspack_import_3.getjwtSecret()
         });
     }
 }
@@ -2163,7 +2163,7 @@ class PermissionsGuard {
         if (!user) {
             throw new _nestjs_common__rspack_import_0.ForbiddenException("Usuário não autenticado");
         }
-        const allowed = (0,_permissions_permissions_matrix__rspack_import_3.hasPermission)(user.role, required.module, required.action);
+        const allowed = _permissions_permissions_matrix__rspack_import_3.hasPermission(user.role, required.module, required.action);
         if (!allowed) {
             throw new _nestjs_common__rspack_import_0.ForbiddenException(`A role "${user.role}" não possui permissão de "${required.action}" em "${required.module}"`);
         }
@@ -2294,7 +2294,7 @@ const PERMISSIONS = {
     }
 };
 function hasPermission(role, module, action) {
-    if (role === _enums_role_enum__rspack_import_0.Role.VISITOR && !(0,_permissions_env__rspack_import_1.acceptVisitors)()) {
+    if (role === _enums_role_enum__rspack_import_0.Role.VISITOR && !_permissions_env__rspack_import_1.acceptVisitors()) {
         return false;
     }
     return PERMISSIONS[role]?.[module]?.[action] ?? false;
@@ -2364,7 +2364,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 const moduleList = [
-    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot((0,_common_utils__rspack_import_6.forceString)(process.env.MONGO_URI_RESTAURANTS ?? process.env.MONGO_URI), {
+    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot(_common_utils__rspack_import_6.forceString(process.env.MONGO_URI_RESTAURANTS ?? process.env.MONGO_URI), {
         connectionName: _mongoose_connection__rspack_import_5.connectionName
     }),
     _common_auth_auth_module__rspack_import_1.AuthModule,
@@ -2454,7 +2454,7 @@ class DishesController {
     }
 }
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.CREATE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.CREATE),
     (0,_nestjs_common__rspack_import_0.Post)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Body)()),
     _ts_metadata("design:type", Function),
@@ -2464,7 +2464,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], DishesController.prototype, "create", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Query)()),
     _ts_metadata("design:type", Function),
@@ -2474,7 +2474,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], DishesController.prototype, "findAll", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -2484,7 +2484,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], DishesController.prototype, "findOne", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.UPDATE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.UPDATE),
     (0,_nestjs_common__rspack_import_0.Patch)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_param(1, (0,_nestjs_common__rspack_import_0.Body)()),
@@ -2496,7 +2496,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], DishesController.prototype, "update", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.DELETE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.DISHES, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.DELETE),
     (0,_nestjs_common__rspack_import_0.Delete)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -2645,7 +2645,7 @@ class DishesService {
         return new this.dishModel(dto).save();
     }
     findAll(query) {
-        return (0,_helpers_paginate__rspack_import_4.paginateDishes)(this.dishModel, query);
+        return _helpers_paginate__rspack_import_4.paginateDishes(this.dishModel, query);
     }
     async findById(id) {
         const dish = await this.dishModel.findById(id);
@@ -2785,7 +2785,7 @@ async function paginateDishes(model, query, extraFilter = {}) {
     if (query.restaurant) {
         filter.restaurant_id = query.restaurant;
     }
-    return (0,_common_helpers_paginate__rspack_import_0.paginate)(model, filter, page, limit);
+    return _common_helpers_paginate__rspack_import_0.paginate(model, filter, page, limit);
 }
 
 
@@ -2869,7 +2869,7 @@ Dish = _ts_decorate([
     })
 ], Dish);
 const DishSchema = _nestjs_mongoose__rspack_import_0.SchemaFactory.createForClass(Dish);
-(0,_common_utils__rspack_import_2.applyToJSONTransform)(DishSchema);
+_common_utils__rspack_import_2.applyToJSONTransform(DishSchema);
 
 
 },
@@ -3090,7 +3090,7 @@ class RestaurantsController {
     }
 }
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.CREATE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.CREATE),
     (0,_nestjs_common__rspack_import_0.Post)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Body)()),
     _ts_metadata("design:type", Function),
@@ -3100,7 +3100,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], RestaurantsController.prototype, "create", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Query)()),
     _ts_metadata("design:type", Function),
@@ -3110,7 +3110,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], RestaurantsController.prototype, "findAll", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -3120,7 +3120,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], RestaurantsController.prototype, "findOne", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.UPDATE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.UPDATE),
     (0,_nestjs_common__rspack_import_0.Patch)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_param(1, (0,_nestjs_common__rspack_import_0.Body)()),
@@ -3132,7 +3132,7 @@ _ts_decorate([
     _ts_metadata("design:returntype", void 0)
 ], RestaurantsController.prototype, "update", null);
 _ts_decorate([
-    (0,_common_permissions_require_permission_decorator__rspack_import_7.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.DELETE),
+    _common_permissions_require_permission_decorator__rspack_import_7.RequirePermission(_common_permissions_permissions_matrix__rspack_import_8.ModuleNameEnum.RESTAURANTS, _common_permissions_permissions_matrix__rspack_import_8.ActionEnum.DELETE),
     (0,_nestjs_common__rspack_import_0.Delete)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -3276,7 +3276,7 @@ class RestaurantsService {
         return new this.restaurantModel(dto).save();
     }
     findAll(query) {
-        return (0,_common_helpers_paginate__rspack_import_4.paginateWithQuery)(this.restaurantModel, query);
+        return _common_helpers_paginate__rspack_import_4.paginateWithQuery(this.restaurantModel, query);
     }
     async findById(id) {
         const restaurant = await this.restaurantModel.findById(id);
@@ -3390,7 +3390,7 @@ Restaurant = _ts_decorate([
     })
 ], Restaurant);
 const RestaurantSchema = _nestjs_mongoose__rspack_import_0.SchemaFactory.createForClass(Restaurant);
-(0,_common_utils__rspack_import_1.applyToJSONTransform)(RestaurantSchema);
+_common_utils__rspack_import_1.applyToJSONTransform(RestaurantSchema);
 
 
 },
@@ -3854,7 +3854,7 @@ UserSchema.pre("save", async function() {
 UserSchema.methods.comparePassword = function(candidate) {
     return bcrypt__rspack_import_1.compare(candidate, this.password);
 };
-(0,_common_utils__rspack_import_3.applyToJSONTransform)(UserSchema, [
+_common_utils__rspack_import_3.applyToJSONTransform(UserSchema, [
     "password"
 ]);
 
@@ -3977,7 +3977,7 @@ _ts_decorate([
 ], UsersController.prototype, "changeOwnPassword", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.CREATE),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.CREATE),
     (0,_nestjs_common__rspack_import_0.Post)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Body)()),
     _ts_metadata("design:type", Function),
@@ -3988,7 +3988,7 @@ _ts_decorate([
 ], UsersController.prototype, "create", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Query)()),
     _ts_metadata("design:type", Function),
@@ -3999,7 +3999,7 @@ _ts_decorate([
 ], UsersController.prototype, "findAll", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.READ),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.READ),
     (0,_nestjs_common__rspack_import_0.Get)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -4010,7 +4010,7 @@ _ts_decorate([
 ], UsersController.prototype, "findOne", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.UPDATE),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.UPDATE),
     (0,_nestjs_common__rspack_import_0.Patch)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_param(1, (0,_nestjs_common__rspack_import_0.Body)()),
@@ -4023,7 +4023,7 @@ _ts_decorate([
 ], UsersController.prototype, "update", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.DELETE),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.DELETE),
     (0,_nestjs_common__rspack_import_0.Delete)(":id"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -4034,7 +4034,7 @@ _ts_decorate([
 ], UsersController.prototype, "disable", null);
 _ts_decorate([
     (0,_nestjs_common__rspack_import_0.UseGuards)(_common_guards_jwt_auth_guard__rspack_import_6.JwtAuthGuard, _common_guards_permissions_guard__rspack_import_7.PermissionsGuard),
-    (0,_common_permissions_require_permission_decorator__rspack_import_8.RequirePermission)(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.DELETE),
+    _common_permissions_require_permission_decorator__rspack_import_8.RequirePermission(_common_permissions_permissions_matrix__rspack_import_11.ModuleNameEnum.USERS, _common_permissions_permissions_matrix__rspack_import_11.ActionEnum.DELETE),
     (0,_nestjs_common__rspack_import_0.Patch)(":id/enable"),
     _ts_param(0, (0,_nestjs_common__rspack_import_0.Param)("id")),
     _ts_metadata("design:type", Function),
@@ -4176,7 +4176,7 @@ const notFoundError = "Usuário não encontrado";
 const userOrPassError = "Usuário ou senha inválidos";
 class UsersService {
     async create(dto) {
-        if (dto.username === (0,_common_permissions_permissions_env__rspack_import_8.visitorUsername)()) {
+        if (dto.username === _common_permissions_permissions_env__rspack_import_8.visitorUsername()) {
             throw new _nestjs_common__rspack_import_0.ConflictException("O username não pode ser usado");
         }
         const existing = await this.userModel.findOne({
@@ -4189,7 +4189,7 @@ class UsersService {
         return created.save();
     }
     findAll(query) {
-        return (0,_common_helpers_paginate__rspack_import_5.paginateWithQuery)(this.userModel, query);
+        return _common_helpers_paginate__rspack_import_5.paginateWithQuery(this.userModel, query);
     }
     async findById(id) {
         const user = await this.userModel.findById(id);
@@ -4234,8 +4234,8 @@ class UsersService {
         };
     }
     async login(dto) {
-        if ((0,_common_permissions_permissions_env__rspack_import_8.acceptVisitors)() && dto.username === (0,_common_permissions_permissions_env__rspack_import_8.visitorUsername)()) {
-            if (dto.password !== (0,_common_permissions_permissions_env__rspack_import_8.visitorUsername)()) {
+        if (_common_permissions_permissions_env__rspack_import_8.acceptVisitors() && dto.username === _common_permissions_permissions_env__rspack_import_8.visitorUsername()) {
+            if (dto.password !== _common_permissions_permissions_env__rspack_import_8.visitorUsername()) {
                 throw new _nestjs_common__rspack_import_0.UnauthorizedException(userOrPassError);
             }
             return this.loginAsVisitor();
@@ -4264,7 +4264,7 @@ class UsersService {
         };
     }
     async refreshToken(currentUser, dto) {
-        if ((0,_common_permissions_permissions_env__rspack_import_8.acceptVisitors)() && currentUser.username === (0,_common_permissions_permissions_env__rspack_import_8.visitorUsername)()) {
+        if (_common_permissions_permissions_env__rspack_import_8.acceptVisitors() && currentUser.username === _common_permissions_permissions_env__rspack_import_8.visitorUsername()) {
             const { accessToken, refreshToken } = await this.loginAsVisitor();
             return {
                 accessToken,
@@ -4286,7 +4286,7 @@ class UsersService {
         }
         try {
             this.jwtService.verify(dto.refreshToken, {
-                secret: (0,_common_auth_jwt_env__rspack_import_9.getjwtSecretRefresh)()
+                secret: _common_auth_jwt_env__rspack_import_9.getjwtSecretRefresh()
             });
             return user;
         } catch (error) {
@@ -4302,7 +4302,7 @@ class UsersService {
         }
     }
     async loginAsVisitor() {
-        const username = (0,_common_permissions_permissions_env__rspack_import_8.visitorUsername)();
+        const username = _common_permissions_permissions_env__rspack_import_8.visitorUsername();
         const role = _common_enums_role_enum__rspack_import_7.Role.VISITOR;
         return {
             ...await this.generateTokens({
@@ -4326,15 +4326,15 @@ class UsersService {
     }
     async generateAccessToken(user) {
         const options = {
-            secret: (0,_common_auth_jwt_env__rspack_import_9.getjwtSecret)(),
-            expiresIn: (0,_common_auth_jwt_env__rspack_import_9.getjwtExpiresIn)()
+            secret: _common_auth_jwt_env__rspack_import_9.getjwtSecret(),
+            expiresIn: _common_auth_jwt_env__rspack_import_9.getjwtExpiresIn()
         };
         return this.generateToken(user, options);
     }
     async generateRefreshToken(user) {
         const options = {
-            secret: (0,_common_auth_jwt_env__rspack_import_9.getjwtSecretRefresh)(),
-            expiresIn: (0,_common_auth_jwt_env__rspack_import_9.getjwtExpiresInRefresh)()
+            secret: _common_auth_jwt_env__rspack_import_9.getjwtSecretRefresh(),
+            expiresIn: _common_auth_jwt_env__rspack_import_9.getjwtExpiresInRefresh()
         };
         return this.generateToken(user, options);
     }
@@ -4421,7 +4421,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 const moduleList = [
-    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot((0,_common_utils__rspack_import_3.forceString)(process.env.MONGO_URI_SHRTR ?? process.env.MONGO_URI), {
+    _nestjs_mongoose__rspack_import_0.MongooseModule.forRoot(_common_utils__rspack_import_3.forceString(process.env.MONGO_URI_SHRTR ?? process.env.MONGO_URI), {
         connectionName: _mongoose_connection__rspack_import_2.connectionName
     }),
     _modules_links_links_module__rspack_import_1.LinksModule
