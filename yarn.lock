@@ -1486,9 +1486,9 @@
     tslib "2.9.1"
 
 "@nestjs/schedule@^12.0":
-  version "12.0.4"
-  resolved "https://registry.yarnpkg.com/@nestjs/schedule/-/schedule-12.0.4.tgz#560dc4fbae928488bcb61dd0c6945506e0255591"
-  integrity sha512-C797UxK2mOB8kTSwEfHmwy3Ut72qSLkS/BLFHR3jPW/NZKZkqGFpoX5Ga3QlLdeugCg6NxrXhvgOMxioHhFzXg==
+  version "12.0.5"
+  resolved "https://registry.yarnpkg.com/@nestjs/schedule/-/schedule-12.0.5.tgz#ba42c3391ce3b3822680a5dec24f0d608c597f23"
+  integrity sha512-EgcsKCy/DqQyRkDlo8NYYbAKAq9GOIwVMnDhCWyOxvcYcHWJeDmY9FGsjXTpiLlwfHOFvhbudmMHbTWBZkBufQ==
   dependencies:
     cron "4.4.0"
 
