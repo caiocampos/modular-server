@@ -1505,9 +1505,9 @@
     pluralize "8.0.0"
 
 "@nestjs/testing@^12.7":
-  version "12.7.4"
-  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-12.7.4.tgz#d75f20e01908aa7e1f9869170b9ad78ef708abbb"
-  integrity sha512-ArQIV99IWdI5i0rMbZQ95JxQx2u6ggzDc55k/AkT55f80/UtWxRIxO0a+fzy+TmhMPE+gZV+I9hy6nL/GeABaQ==
+  version "12.7.6"
+  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-12.7.6.tgz#684f7bd479203f0296fb307ddb62faa97122dbe6"
+  integrity sha512-Ljim5odS1Qbe2f51oFOn/RHPqvBg8Y2LTcqS8589sS+MrrJA8Svb8MwvdTWyDBqiXQdfQOAvMYbkAr8CHjiBGg==
   dependencies:
     tslib "2.9.1"
 
