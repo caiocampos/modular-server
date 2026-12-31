@@ -1471,9 +1471,9 @@
   integrity sha512-qMuFnktvTGA/zCLNOWPD5378JIcYs4MdZwaeNKJWoe3I93Ysqbc5x0x270vzDWb7Yvv5lKhmlejSa2kchlELug==
 
 "@nestjs/platform-fastify@^12.7":
-  version "12.7.4"
-  resolved "https://registry.yarnpkg.com/@nestjs/platform-fastify/-/platform-fastify-12.7.4.tgz#7f0cf6d789c9b0e6cdc30cc17a4c82dc6862fb48"
-  integrity sha512-9W1EACrCDxo/fCZkXSGH9qVcx3gV5Y2Q8K0HnZeKdUthc/u8aVhH+Tz4ZwhSTBXkEmnRG2g7T1n8Mp9wxa0dAQ==
+  version "12.7.6"
+  resolved "https://registry.yarnpkg.com/@nestjs/platform-fastify/-/platform-fastify-12.7.6.tgz#107f1cf5f543725ed382261f38cb2a84251ac1e7"
+  integrity sha512-CdyTf25BCY81KcqvotAEVxPoKaZrwEG0ZvJ9zdkIAakkh5ZZ6C7wuJ8W3hPV/KAl6O0177fnE9FK5mdi44+lRQ==
   dependencies:
     "@fastify/cors" "11.4.3"
     "@fastify/formbody" "9.0.2"
